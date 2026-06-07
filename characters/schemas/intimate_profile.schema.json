@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hua-fei.local/schemas/intimate_profile.schema.json",
+  "title": "IntimateProfile",
+  "type": "object",
+  "required": [
+    "gender",
+    "meta",
+    "physique",
+    "private_anatomy",
+    "sexual_persona",
+    "vocal_in_intimacy",
+    "climax_reactions",
+    "sensory_writing_cues",
+    "narrator_directives",
+    "npc_reply_hints"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "gender": { "type": "string", "enum": ["female", "male"] },
+    "meta": {
+      "type": "object",
+      "required": ["version", "body_type_tag", "overall_sexual_archetype"],
+      "additionalProperties": false,
+      "properties": {
+        "version": { "type": "integer", "const": 1 },
+        "body_type_tag": { "type": "string", "minLength": 1 },
+        "overall_sexual_archetype": { "type": "string", "minLength": 1 }
+      }
+    },
+    "physique": { "type": "object" },
+    "private_anatomy": { "type": "object" },
+    "sexual_persona": { "type": "object" },
+    "vocal_in_intimacy": { "type": "object" },
+    "climax_reactions": { "type": "object" },
+    "sensory_writing_cues": { "type": "object" },
+    "narrator_directives": { "type": "object" },
+    "npc_reply_hints": { "type": "object" }
+  }
+}

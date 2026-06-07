@@ -1,0 +1,79 @@
+# 敬事房绿头牌 · 剧版《甄嬛传》妃嫔名单（皇帝线）
+# 引擎按 current_arc_order + story_flags + deceased 动态过滤；未入宫/未入剧情者不上牌。
+
+consorts:
+  # 潜邸旧人 / 开朝即在宫
+  - id: empress
+    debut_arc: 1
+    note: 皇后宜修，开朝即在
+
+  - id: hua_fei
+    debut_arc: 1
+    off_roster_flags: [hua_fei_confined, in_cold_palace]
+    note: 华妃；禁足/冷宫后敬事房撤牌
+
+  - id: qi_fei
+    debut_arc: 1
+    note: 齐妃，开朝即在
+
+  - id: jing_fei
+    debut_arc: 1
+    note: 敬妃
+
+  - id: duan_fei
+    debut_arc: 1
+    note: 端妃（常年抱恙，可上牌但可叙事称病辞牌）
+
+  - id: cao_qinmo
+    debut_arc: 1
+    roster_max_arc: 39
+    note: 曹贵人/曹嫔；约第39幕后告发华妃、失势离席
+
+  # 选秀入宫
+  - id: zhen_huan
+    debut_arc: 2
+    off_roster_arc_ranges: [[17, 33]]
+    note: 甄嬛；第2幕选秀入宫，第17–33幕甘露寺/离宫期不上牌
+
+  - id: shen_meizhuang
+    debut_arc: 3
+    roster_max_arc: 28
+    note: 沈眉庄；第3幕同批入宫，第28幕后殒
+
+  - id: an_lingrong
+    debut_arc: 3
+    roster_max_arc: 36
+    note: 安陵容；约第36幕后殒
+
+  - id: xia_dongchun
+    debut_arc: 3
+    roster_max_arc: 3
+    note: 夏冬春；第3幕一丈红后永不上牌
+
+  # 中后期册封
+  - id: chun_changzai
+    debut_arc: 21
+    roster_max_arc: 27
+    note: 淳常在；第21幕前后入宫，第27幕殒
+
+  - id: qi_guiren
+    debut_arc: 35
+    roster_max_arc: 41
+    note: 祺贵人；第35幕前后入宫
+
+  - id: ye_lanyi
+    debut_arc: 38
+    note: 叶澜依/宁贵人；第38幕圆明园驯马女入宫
+
+# 永不上绿头牌（仅供 Prompt 引用）
+never_on_roster:
+  - tai_hou
+  - zhen_yu_rao
+  - guojunwang_yunli
+  - song_zhi
+  - jian_qiu
+  - jin_xi
+  - liu_zhu
+  - huan_bi
+  - bao_juan
+  - wen_shichu

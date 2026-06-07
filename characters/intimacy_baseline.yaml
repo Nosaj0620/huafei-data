@@ -1,0 +1,59 @@
+# 各 NPC 对华妃（hua_fei）的初始亲密度，域 -100～+100
+
+to_hua_fei:
+  zhou_ninghai: 82
+  song_zhi: 95
+  cao_qinmo: 55
+  emperor: 72
+  zhen_huan: 18
+  shen_meizhuang: 22
+  wen_shichu: 28
+  su_peisheng: 12
+  jing_fei: 5
+  jin_xi: 10
+  liu_zhu: 15
+  huan_bi: 12
+  zhen_yu_rao: 18
+  an_lingrong: -8
+  xia_dongchun: -42
+  chun_changzai: 38
+  guojunwang_yunli: 25
+  empress: -28
+  jian_qiu: -45
+  duan_fei: -55
+  tai_hou: -35
+  qi_fei: -15
+  qi_guiren: -40
+
+to_emperor:
+  hua_fei: 78
+  empress: -15
+  zhen_huan: 10
+  shen_meizhuang: 5
+  an_lingrong: -5
+  xia_dongchun: 8
+  chun_changzai: 55
+  guojunwang_yunli: 48
+  wen_shichu: 8
+  su_peisheng: 45
+  zhou_ninghai: 5
+  song_zhi: 8
+  jian_qiu: -35
+  duan_fei: -20
+  cao_qinmo: 15
+  jing_fei: 10
+  jin_xi: 0
+  liu_zhu: 0
+  huan_bi: 0
+  zhen_yu_rao: 5
+  tai_hou: 20
+  qi_fei: 0
+  qi_guiren: -25
+  bao_juan: -10
+  xiao_yunzi: 0
+  neiwufu_zongguan: 15
+  jingshifang_taijian: 25
+  zhen_yuandao: 30
+  guaerjia_emin: -20
+  zhang_tingyu: 70
+  ye_lanyi: 5

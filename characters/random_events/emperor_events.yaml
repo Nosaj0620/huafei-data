@@ -1,0 +1,97 @@
+# 皇帝线随机事件池
+events:
+  - id: empress_audience_yangxin
+    category: plot_push
+    title: 皇后请见
+    weight: 12
+    allowed_periods: [上午, 下午]
+    arc_order_min: 3
+    arc_order_max: 42
+    protagonist_ids: [emperor]
+    place_ids: [yangxin_dian]
+    forbids_deceased: [empress]
+    cooldown_turns: 4
+    transition_hint: >
+      苏培盛入禀：「皇后娘娘求见，已在殿外候着。」
+      须写 narrator 收束当前思绪，刷新 scene 含皇后。
+    involved_npcs: [empress, su_peisheng]
+
+  - id: hua_fei_petition
+    category: plot_push
+    title: 华妃求见
+    weight: 14
+    allowed_periods: [上午, 下午, 傍晚]
+    arc_order_min: 2
+    arc_order_max: 40
+    protagonist_ids: [emperor]
+    place_ids: [yangxin_dian]
+    forbids_deceased: [hua_fei]
+    cooldown_turns: 4
+    transition_hint: >
+      外头周宁海扬声：「华妃娘娘求见皇上。」
+      须写 narrator 收束当前事务，决定是否宣见。
+    involved_npcs: [hua_fei, zhou_ninghai]
+
+  - id: taihou_rebuke
+    category: plot_push
+    title: 太后训话
+    weight: 10
+    allowed_periods: [上午, 下午]
+    arc_order_min: 5
+    arc_order_max: 42
+    protagonist_ids: [emperor]
+    place_ids: [yangxin_dian, shoukang_gong]
+    forbids_deceased: [tai_hou]
+    cooldown_turns: 5
+    transition_hint: >
+      寿康宫太监来：「太后娘娘请皇上往寿康宫叙话。」
+      须写 narrator 交代圣旨到，可移驾或传话。
+    involved_npcs: [tai_hou]
+
+  - id: zhen_huan_memorial_emperor
+    category: plot_push
+    title: 莞常有事禀
+    weight: 9
+    allowed_periods: [上午, 下午, 傍晚]
+    arc_order_min: 4
+    arc_order_max: 35
+    protagonist_ids: [emperor]
+    place_ids: [yangxin_dian]
+    requires_flags: [episode_1_complete]
+    forbids_deceased: [zhen_huan]
+    cooldown_turns: 4
+    transition_hint: >
+      苏培盛低声：「碎玉轩莞常那边托人递话，说有事禀皇上。」
+      须写 narrator 打断当前思绪，给出是否宣见的叙事入口。
+    involved_npcs: [zhen_huan, su_peisheng]
+
+  - id: nian_gengyao_urgent
+    category: plot_push
+    title: 年羹尧急奏
+    weight: 13
+    urgent: true
+    arc_order_min: 18
+    arc_order_max: 42
+    protagonist_ids: [emperor]
+    place_ids: [yangxin_dian]
+    cooldown_turns: 5
+    transition_hint: >
+      军报急至：「年大将军八百里加急奏折。」
+      须写 narrator 交代折子到，可推朝局剧情。
+    involved_npcs: []
+
+  - id: jingshi_fanpai_evening
+    category: bond_enrich
+    title: 敬事房翻牌
+    weight: 20
+    allowed_periods: [傍晚, 夜晚]
+    arc_order_min: 1
+    arc_order_max: 42
+    protagonist_ids: [emperor]
+    place_ids: [yangxin_dian]
+    requires_fanpai_roster: true
+    cooldown_turns: 0
+    transition_hint: >
+      （动态名单由引擎注入 transition_hint 与 fanpai_roster；勿手写妃嫔名。）
+      敬事房总管呈绿头牌请翻牌；须写 narrator 收束，scene 含敬事房太监。
+    involved_npcs: [jingshifang_taijian, su_peisheng]

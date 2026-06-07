@@ -1,0 +1,397 @@
+# 皇帝线艳笔场景库（仅 narrator_explicit + protagonist=emperor）
+# 字段：id, title, arc_order_min/max, place_ids, participants, mode, trigger, one_shot, setup_hint, intercourse_entry
+
+scenarios:
+  - id: xuanxiu_dian_yu
+    title: 选秀殿阅后私召
+    arc_order_min: 1
+    arc_order_max: 2
+    place_ids: [yangxin_dian]
+    participants: [chun_changzai, xia_dongchun]
+    mode: solo
+    trigger: arc_hook
+    one_shot: false
+    setup_hint: >
+      选秀殿试毕，朕心有所属，命苏培盛留人于偏殿候驾；殿外宫灯未熄，新人战战兢兢。
+    intercourse_entry: >
+      intercourse_start 为选中者 id；苏培盛退下后写 intercourse_start。
+
+  - id: shangyuan_lantern_tryst
+    title: 上元灯会御园私会
+    arc_order_min: 5
+    arc_order_max: 7
+    place_ids: [imperial_garden]
+    participants: [zhen_huan, shen_meizhuang]
+    mode: duo
+    trigger: random
+    one_shot: false
+    setup_hint: >
+      上元夜御花园张灯，朕借观灯之名屏退侍卫，与妃在灯影下私会；远处笙歌，近处只有彼此呼吸。
+    intercourse_entry: >
+      若转入床戏：intercourse_start 为在场妃 id；可于暖阁或就近殿宇。
+
+  - id: yangxin_warm_stove
+    title: 养心殿暖阁冬夜
+    arc_order_min: 3
+    arc_order_max: 7
+    place_ids: [yangxin_dian]
+    participants: []
+    mode: solo
+    trigger: random
+    one_shot: false
+    setup_hint: >
+      冬夜炭火正旺，朕批完折子在暖阁歇脚；敬事房呈绿头牌，苏培盛躬身候旨。
+    intercourse_entry: >
+      翻牌召幸后 intercourse_start 为当夜侍寝妃/宫女 id。
+
+  - id: double_summon_jingshi
+    title: 敬事房排班双召
+    arc_order_min: 6
+    arc_order_max: 10
+    place_ids: [yangxin_dian]
+    participants: [zhen_huan, shen_meizhuang]
+    mode: duo
+    trigger: arc_hook
+    one_shot: false
+    setup_hint: >
+      敬事房记档太监呈：今夜连幸两宫。朕准奏，命二人先后或同入暖阁侍驾。
+    intercourse_entry: >
+      intercourse_start 为先入者；若同侍写 intercourse_extra_partners 含第二人 id。
+
+  - id: xia_changzai_humiliation
+    title: 训夏常在后改床
+    arc_order_min: 3
+    arc_order_max: 4
+    place_ids: [yangxin_dian, yikun_hall]
+    participants: [xia_dongchun]
+    mode: solo
+    trigger: player_summon
+    one_shot: false
+    setup_hint: >
+      夏常在骄横失仪后，朕召至殿前训话；若她叩首求饶，可转内殿以床笫折其傲气（须存活、未赐死）。
+    intercourse_entry: >
+      intercourse_start="xia_dongchun"；羞辱向台词须符合 lust 档位。
+
+  - id: tangquan_co_bath
+    title: 汤泉宫共浴
+    arc_order_min: 8
+    arc_order_max: 9
+    place_ids: [tangquan_gong]
+    participants: [zhen_huan, hua_fei, song_zhi]
+    mode: threesome
+    trigger: arc_hook
+    one_shot: false
+    setup_hint: >
+      移驾汤泉宫，水汽氤氲，妃嫔罗衣尽湿；朕先入汤池，命人伺候宽衣共浴。
+    intercourse_entry: >
+      intercourse_start 为主妃 id；共浴转床戏时 intercourse_extra_partners 可加 song_zhi 或另一妃。
+
+  - id: jiaofang_dance_remain
+    title: 教坊献舞后留帐
+    arc_order_min: 9
+    arc_order_max: 12
+    place_ids: [yangxin_dian]
+    participants: [an_lingrong, zhen_huan]
+    mode: duo
+    trigger: player_summon
+    one_shot: false
+    setup_hint: >
+      教坊司献舞毕，朕赏酒留其首领在偏殿；若心向某位妃，可召来同帐作陪。
+    intercourse_entry: >
+      intercourse_start 为妃 id；舞姬仅旁白不写 partner_ids。
+
+  - id: suiyu_shuang_bi
+    title: 碎玉轩双婢伺候
+    arc_order_min: 8
+    arc_order_max: 14
+    place_ids: [suiyu_xuan]
+    participants: [jin_xi, liu_zhu, huan_bi]
+    mode: threesome
+    trigger: random
+    one_shot: false
+    setup_hint: >
+      朕夜访碎玉轩，甄嬛告病或未在；槿汐、流朱或浣碧上前伺候，二人同跪案侧。
+    intercourse_entry: >
+      intercourse_start 为主婢 id（如 jin_xi）；intercourse_extra_partners 含第二婢。
+
+  - id: yuanmingyuan_rain_ye
+    title: 圆明园雨夜驯马场
+    arc_order_min: 12
+    arc_order_max: 14
+    place_ids: [yuanmingyuan_hall]
+    participants: [ye_lanyi]
+    mode: solo
+    trigger: arc_hook
+    one_shot: false
+    setup_hint: >
+      圆明园夜雨倾盆，朕信步至马场，见叶澜依驯马未归；她冷淡不肯行礼，朕偏要近前。
+    intercourse_entry: >
+      intercourse_start="ye_lanyi"；须写其抗拒→屈服弧，禁止无痛强写。
+
+  - id: mid_autumn_yuanming
+    title: 中秋圆明园家宴余兴
+    arc_order_min: 12
+    arc_order_max: 13
+    place_ids: [yuanmingyuan_hall]
+    participants: [hua_fei, cao_qinmo, shen_meizhuang]
+    mode: threesome
+    trigger: random
+    one_shot: false
+    setup_hint: >
+      中秋家宴散后，内帐仍留酒气；朕召华妃、曹琴默或眉庄入帐，命互不相让地侍驾。
+    intercourse_entry: >
+      intercourse_start 为第一入帐者；intercourse_extra_partners 含另一妃。
+
+  - id: wenyi_birthday_after
+    title: 温宜周岁宴后留宿
+    arc_order_min: 13
+    arc_order_max: 13
+    place_ids: [yuanmingyuan_hall, yikun_hall]
+    participants: [cao_qinmo, hua_fei]
+    mode: duo
+    trigger: arc_hook
+    one_shot: false
+    setup_hint: >
+      温宜周岁宴毕，朕以慰曹氏辛劳为由留其内殿；亦可改召华妃，借育儿宴余温作伴。
+    intercourse_entry: >
+      intercourse_start 为 cao_qinmo 或 hua_fei。
+
+  - id: mirror_third_join
+    title: 对镜行事再召一人
+    arc_order_min: 10
+    arc_order_max: 25
+    place_ids: [yangxin_dian]
+    participants: []
+    mode: threesome
+    trigger: random
+    one_shot: false
+    setup_hint: >
+      朕与妃在镜前云雨，命苏培盛再传一宫女或另一妃入殿，从旁伺候或加入。
+    intercourse_entry: >
+      已 intercourse_start 主妃后，写 intercourse_extra_partners 追加第三人；group_mode 自动。
+
+  - id: meizhuang_zhenhuan_3p
+    title: 眉庄甄嬛同侍
+    arc_order_min: 14
+    arc_order_max: 16
+    place_ids: [yangxin_dian, suiyu_xuan]
+    participants: [shen_meizhuang, zhen_huan]
+    mode: threesome
+    trigger: player_summon
+    one_shot: false
+    setup_hint: >
+      朕命甄嬛、眉庄同入暖阁，不许她们推让，须一左一右侍朕。
+    intercourse_entry: >
+      intercourse_start="zhen_huan"；intercourse_extra_partners=["shen_meizhuang"]。
+
+  - id: an_lingrong_incense
+    title: 安陵容香药催情
+    arc_order_min: 16
+    arc_order_max: 18
+    place_ids: [yanxi_gong, yangxin_dian]
+    participants: [an_lingrong, bao_juan]
+    mode: duo
+    trigger: random
+    one_shot: false
+    setup_hint: >
+      安陵容擅调香，呈一炉暖情香；朕与她同帐，香雾渐浓，可令宝娟在侧打扇。
+    intercourse_entry: >
+      intercourse_start="an_lingrong"；若宝娟加入写 extra_partners=["bao_juan"]。
+
+  - id: yikun_hua_song_zhi
+    title: 翊坤宫华妃与宋芝
+    arc_order_min: 11
+    arc_order_max: 20
+    place_ids: [yikun_bedchamber]
+    participants: [hua_fei, song_zhi]
+    mode: threesome
+    trigger: random
+    one_shot: false
+    setup_hint: >
+      朕夜幸翊坤宫，华妃命宋芝在侧伺候；朕忽命宋芝也上榻，华妃须按旨行事。
+    intercourse_entry: >
+      intercourse_start="hua_fei"；intercourse_extra_partners=["song_zhi"]。
+
+  - id: duan_fei_medicine_warm
+    title: 端妃药苦转暖阁
+    arc_order_min: 17
+    arc_order_max: 20
+    place_ids: [yanqing_dian]
+    participants: [duan_fei]
+    mode: solo
+    trigger: player_summon
+    one_shot: false
+    setup_hint: >
+      朕探病延庆殿，端妃药苦身瘦；若她肯留朕在暖阁歇脚，节奏须慢、温存。
+    intercourse_entry: >
+      intercourse_start="duan_fei"。
+
+  - id: empress_birthday_roleplay
+    title: 皇后寿诞僭越扮演
+    arc_order_min: 17
+    arc_order_max: 24
+    place_ids: [jingren_gong, yangxin_dian]
+    participants: [empress]
+    mode: duo
+    trigger: player_summon
+    one_shot: false
+    setup_hint: >
+      皇后寿诞宴散，朕留她内殿；可命其暂卸凤冠，以臣妾自称侍驾（扮演向，非真夺权）。
+    intercourse_entry: >
+      intercourse_start="empress"；台词：朕用朕，皇后用臣妾/本宫（扮演指令）。
+
+  - id: nian_victory_inner_tent
+    title: 年羹尧凯旋赐宴内帐
+    arc_order_min: 19
+    arc_order_max: 20
+    place_ids: [yangxin_dian]
+    participants: [hua_fei, song_zhi]
+    mode: duo
+    trigger: arc_hook
+    one_shot: false
+    setup_hint: >
+      前朝赐宴庆年羹尧凯旋，朕提前退席入后帐，召华妃共饮；可选宋芝伺候。
+    intercourse_entry: >
+      intercourse_start="hua_fei"；可选 extra_partners=["song_zhi"]。
+
+  - id: chun_shi_qin_teaching
+    title: 淳儿侍寝·天真教学
+    arc_order_min: 21
+    arc_order_max: 21
+    place_ids: [yangxin_dian]
+    participants: [chun_changzai]
+    mode: solo
+    trigger: arc_hook
+    one_shot: true
+    setup_hint: >
+      淳儿刚得宠，天真不知事；朕耐心引导，语气可戏谑但勿虐（须 chun_changzai 存活，第27幕前）。
+    intercourse_entry: >
+      intercourse_start="chun_changzai"；one_shot 保护。
+
+  - id: cao_qinmo_trade_bed
+    title: 曹琴默献床换庇护
+    arc_order_min: 18
+    arc_order_max: 35
+    place_ids: [yikun_hall, yangxin_dian]
+    participants: [cao_qinmo]
+    mode: duo
+    trigger: player_summon
+    one_shot: false
+    setup_hint: >
+      曹琴默有事相求，愿以身子换庇护；朕可顺水推舟，亦可持续试探其真心。
+    intercourse_entry: >
+      intercourse_start="cao_qinmo"。
+
+  - id: triple_flip_night
+    title: 翻牌连幸三宫
+    arc_order_min: 15
+    arc_order_max: 28
+    place_ids: [yangxin_dian]
+    participants: []
+    mode: group
+    trigger: random
+    one_shot: false
+    setup_hint: >
+      朕今夜连翻三牌，命三宫妃嫔依次或同夜侍驾；可分段更新 partner_ids。
+    intercourse_entry: >
+      每段 intercourse_start 为当前妃；换妃时 intercourse_end 再 start，或 extra_partners 追加。
+
+  - id: qi_fei_desperate_soup
+    title: 齐妃送汤求幸
+    arc_order_min: 28
+    arc_order_max: 30
+    place_ids: [yangxin_dian, changchun_gong]
+    participants: [qi_fei]
+    mode: solo
+    trigger: random
+    one_shot: false
+    setup_hint: >
+      齐妃亲自送汤至养心殿，眼含 desperation；朕若留她，须写其年长色衰的卑微与渴望。
+    intercourse_entry: >
+      intercourse_start="qi_fei"。
+
+  - id: lenggong_forbidden_visit
+    title: 冷宫私访禁忌
+    arc_order_min: 31
+    arc_order_max: 35
+    place_ids: [lenggong]
+    participants: [qi_fei, jing_fei]
+    mode: solo
+    trigger: player_summon
+    one_shot: false
+    setup_hint: >
+      朕微服至冷宫，探视失宠妃；砖冷墙高，禁忌感须足，侍卫在外把风。
+    intercourse_entry: >
+      intercourse_start 为在场失宠妃 id（须未 mark_deceased）。
+
+  - id: aphrodisiac_wine_banquet
+    title: 差人下春药·内宴失控
+    arc_order_min: 25
+    arc_order_max: 32
+    place_ids: [yangxin_dian, yuanmingyuan_hall]
+    participants: [hua_fei, zhen_huan, an_lingrong, cao_qinmo, qi_fei]
+    mode: narrative_orgy
+    trigger: random
+    one_shot: true
+    setup_hint: >
+      内务府呈暖情酒入宴，妃嫔饮后情难自抑；内殿罗帐凌乱，命妇宫女亦卷入（群臣仅旁白群像，不入 partner_ids）。
+    intercourse_entry: >
+      group_mode=true；intercourse_start 为主妃；extra_partners 仅登记有 intimate_profile 的妃嫔/宫女；
+      intercourse_scenario_id="aphrodisiac_wine_banquet"；收束写 one_shot，翌日作梦魇未外传。
+
+  - id: wanshou_ministers_orgy
+    title: 万寿节群臣宴终乱交
+    arc_order_min: 28
+    arc_order_max: 36
+    place_ids: [yangxin_dian, yuanmingyuan_hall]
+    participants: [hua_fei, empress, zhen_huan, shen_meizhuang, an_lingrong]
+    mode: narrative_orgy
+    trigger: random
+    one_shot: true
+    setup_hint: >
+      万寿节大宴终了，酒酣耳热；内殿外殿界限模糊，妃嫔与命妇乱性，张廷玉等大臣仅旁白点名（不入 partner_ids）。
+    intercourse_entry: >
+      group_mode=true；partner_ids 仅妃嫔/宫女；intercourse_scenario_id="wanshou_ministers_orgy"；
+      one_shot 收束，不写 scandal 旗标。
+
+  - id: qi_guiren_kneel_bed
+    title: 祺贵人跪求转侍
+    arc_order_min: 29
+    arc_order_max: 33
+    place_ids: [yangxin_dian, chuxiu_gong]
+    participants: [qi_guiren]
+    mode: solo
+    trigger: player_summon
+    one_shot: false
+    setup_hint: >
+      祺贵人跪于殿外求见，愿以身子换前程；朕若宣见，须写其狠劲与卑微并存。
+    intercourse_entry: >
+      intercourse_start="qi_guiren"。
+
+  - id: ye_lanyi_tame_late
+    title: 宁贵人驯服终局
+    arc_order_min: 34
+    arc_order_max: 38
+    place_ids: [imperial_garden, yangxin_dian]
+    participants: [ye_lanyi]
+    mode: solo
+    trigger: arc_hook
+    one_shot: false
+    setup_hint: >
+      叶澜依入宫已久仍冷淡；朕今夜要她彻底屈服，须写抗拒→驯服弧。
+    intercourse_entry: >
+      intercourse_start="ye_lanyi"。
+
+  - id: hua_fei_farewell_night
+    title: 华妃别宴二人世界
+    arc_order_min: 40
+    arc_order_max: 42
+    place_ids: [yikun_bedchamber, lenggong]
+    participants: [hua_fei]
+    mode: duo
+    trigger: arc_hook
+    one_shot: true
+    setup_hint: >
+      年氏末路前夜，朕与华妃对饮别宴；可露骨可温存，情感与艳笔并重（须 hua_fei 未死）。
+    intercourse_entry: >
+      intercourse_start="hua_fei"；intercourse_scenario_id="hua_fei_farewell_night"。

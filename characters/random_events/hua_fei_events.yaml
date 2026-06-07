@@ -1,0 +1,358 @@
+# 华妃线随机事件池（按 arc_order 与 place_id 过滤）
+events:
+  - id: emperor_arrives_yikun
+    category: plot_push
+    title: 皇上驾到
+    weight: 14
+    arc_order_min: 3
+    arc_order_max: 35
+    protagonist_ids: [hua_fei]
+    place_ids: [yikun_bedchamber, yikun_hall, yikun_courtyard]
+    forbids_flags: [in_cold_palace, hua_fei_confined]
+    forbids_deceased: [emperor]
+    cooldown_turns: 4
+    transition_hint: >
+      殿内话音未落，外头苏培盛已尖着嗓子报：「皇上驾到——」
+      须先写 narrator 收束当前对谈、整理衣冠，再刷新 scene（皇上、苏培盛在场）。
+    involved_npcs: [emperor, su_peisheng]
+
+  - id: empress_inspection_yikun
+    category: plot_push
+    title: 皇后查宫
+    weight: 12
+    arc_order_min: 5
+    arc_order_max: 38
+    protagonist_ids: [hua_fei]
+    place_ids: [yikun_bedchamber, yikun_hall]
+    forbids_flags: [in_cold_palace]
+    forbids_deceased: [empress]
+    cooldown_turns: 5
+    transition_hint: >
+      剪秋领着宫女在殿外扬声：「皇后娘娘驾到，查检翊坤宫。」
+      须写 narrator 交代众人收声整仪，scene 须含皇后、剪秋。
+    involved_npcs: [empress, jian_qiu]
+
+  - id: taihou_summons
+    category: plot_push
+    title: 太后传召
+    weight: 10
+    arc_order_min: 8
+    arc_order_max: 40
+    protagonist_ids: [hua_fei]
+    place_ids: [yikun_bedchamber, yikun_hall, yangxin_dian, shoukang_gong]
+    forbids_deceased: [tai_hou]
+    cooldown_turns: 6
+    transition_hint: >
+      寿康宫太监来传：「太后娘娘有旨，请华妃娘娘往寿康宫叙话。」
+      可当场接旨对谈，或写 narrative 移驾 shoukang_gong。
+    involved_npcs: [tai_hou]
+
+  - id: jingshi_fang_bed_call
+    category: plot_push
+    title: 敬事房报侍寝
+    weight: 11
+    allowed_periods: [傍晚, 夜晚]
+    arc_order_min: 6
+    arc_order_max: 30
+    protagonist_ids: [hua_fei]
+    place_ids: [yikun_bedchamber, yikun_hall]
+    forbids_flags: [in_cold_palace, hua_fei_confined]
+    cooldown_turns: 5
+    one_shot: false
+    transition_hint: >
+      敬事房太监捧绿头牌至殿门：「皇上今夜翻华妃娘娘的牌子。」
+      须写 narrator 交代殿内气氛一变，可接旨或推辞（后果自定）。
+    involved_npcs: [jingshifang_taijian]
+
+  - id: zhen_huan_visit_rumor
+    category: plot_push
+    title: 碎玉轩急报
+    weight: 9
+    arc_order_min: 4
+    arc_order_max: 25
+    protagonist_ids: [hua_fei]
+    place_ids: [yikun_bedchamber, yikun_hall, yangxin_dian]
+    requires_flags: [episode_1_complete]
+    forbids_deceased: [zhen_huan]
+    cooldown_turns: 4
+    transition_hint: >
+      小太监急入报：「碎玉轩那边闹了动静，莞常在那边……」
+      须写 narrator 打断当前话题，给出是否过问/派人打探的叙事钩子。
+    involved_npcs: [zhen_huan, xiao_yunzi]
+
+  - id: xia_dongchun_punishment_rumor
+    category: plot_push
+    title: 夏常在请安风波
+    weight: 13
+    allowed_periods: [上午, 下午]
+    arc_order_min: 2
+    arc_order_max: 6
+    protagonist_ids: [hua_fei]
+    place_ids: [yikun_bedchamber, yikun_hall, yikun_courtyard]
+    forbids_flags: [xia_dongchun_disposed]
+    cooldown_turns: 3
+    one_shot: true
+    transition_hint: >
+      外头周宁海低声禀报：「合宫请安后，储秀宫夏常在又出言无状，内务府已记过；
+      景仁宫那边传话，皇后娘娘只说『按宫规办，莫坏了体面』——协理六宫还得娘娘您裁断。」
+      须写 narrator 收束当前对谈，给出华妃可表态的叙事入口。
+      **禁止**写皇后赐一丈红/动杖；一丈红若出现，执行人只能是华妃（协理六宫）或皇上，见 npc_action_fidelity。
+    involved_npcs: [xia_dongchun, zhou_ninghai]
+
+  - id: nian_gengyao_memorial
+    category: plot_push
+    title: 年羹尧奏折到
+    weight: 10
+    arc_order_min: 18
+    arc_order_max: 40
+    protagonist_ids: [hua_fei]
+    place_ids: [yikun_bedchamber, yikun_hall, yangxin_dian]
+    cooldown_turns: 5
+    transition_hint: >
+      苏培盛着人送密折副本至翊坤宫：「年大将军奏折副本，娘娘过目。」
+      须写 narrator 交代折子到手的时机，可推剧情或埋隐患。
+    involved_npcs: [su_peisheng]
+
+  - id: plague_seal_palace
+    category: plot_push
+    title: 时疫封宫
+    weight: 8
+    urgent: true
+    arc_order_min: 20
+    arc_order_max: 35
+    protagonist_ids: [hua_fei]
+    place_ids: [yikun_bedchamber, yikun_hall, jingren_gong]
+    cooldown_turns: 8
+    transition_hint: >
+      太医院急报：「宫中时疫，各宫门禁，非宣不得互往。」
+      须写 narrator 交代封禁，刷新 ambient，可改 movement_restriction。
+    involved_npcs: [wen_shichu]
+
+  - id: lenggong_whisper
+    category: plot_push
+    title: 冷宫异动
+    weight: 7
+    arc_order_min: 10
+    arc_order_max: 42
+    protagonist_ids: [hua_fei]
+    place_ids: [yikun_bedchamber, yikun_hall, lenggong]
+    cooldown_turns: 6
+    transition_hint: >
+      守夜宫女低语：「冷宫那边夜里有人哭，像是余氏……」
+      须写 narrator 打断当前话头，给出情报或隐患。
+    involved_npcs: []
+
+  - id: foreign_minister_petition
+    category: plot_push
+    title: 外臣请见
+    weight: 6
+    allowed_periods: [上午, 下午]
+    arc_order_min: 15
+    arc_order_max: 38
+    protagonist_ids: [hua_fei]
+    place_ids: [yikun_hall, yangxin_dian]
+    cooldown_turns: 6
+    transition_hint: >
+      外头传：「张廷玉大人求见皇上，已在殿外候着。」
+      若场景在翊坤宫，写 narrator 交代消息传到后宫的涟漪。
+    involved_npcs: [zhang_tingyu]
+
+  - id: empress_fall_sick
+    category: plot_push
+    title: 皇后头风
+    weight: 8
+    arc_order_min: 25
+    arc_order_max: 40
+    protagonist_ids: [hua_fei]
+    place_ids: [yikun_bedchamber, yikun_hall, jingren_gong]
+    forbids_deceased: [empress]
+    cooldown_turns: 5
+    transition_hint: >
+      景仁宫来报：「皇后娘娘头风发作，各宫需静肃。」
+      须写 narrator 交代后宫反应，可推协理六宫等剧情。
+    involved_npcs: [empress, jian_qiu]
+
+  - id: wen_shichu_emergency
+    category: plot_push
+    title: 温太医急召
+    weight: 9
+    urgent: true
+    arc_order_min: 8
+    arc_order_max: 35
+    protagonist_ids: [hua_fei]
+    place_ids: [yikun_bedchamber, yikun_hall, suiyu_xuan]
+    forbids_deceased: [wen_shichu]
+    cooldown_turns: 4
+    transition_hint: >
+      太医院来人：「温太医被急召至某宫请脉，娘娘可要留人问话？」
+      须写 narrator 收束当前对谈，给出情报或抉择入口。
+    involved_npcs: [wen_shichu]
+
+  - id: song_zhi_care
+    category: bond_enrich
+    title: 颂芝贴心
+    weight: 12
+    allowed_periods: [凌晨, 夜晚, 上午, 下午, 傍晚]
+    arc_order_min: 1
+    arc_order_max: 42
+    protagonist_ids: [hua_fei]
+    place_ids: [yikun_bedchamber, yikun_hall]
+    forbids_deceased: [song_zhi]
+    cooldown_turns: 2
+    transition_hint: >
+      颂芝端汤入殿，柔声：「娘娘，奴婢炖了燕窝，趁热。」
+      须写 narrator 轻收当前话头，让颂芝先开口；可写 relation_deltas。
+    involved_npcs: [song_zhi]
+
+  - id: liu_zhu_message
+    category: bond_enrich
+    title: 流朱捎话
+    weight: 10
+    arc_order_min: 4
+    arc_order_max: 30
+    protagonist_ids: [hua_fei]
+    place_ids: [yikun_bedchamber, yikun_hall, imperial_garden]
+    requires_flags: [episode_1_complete]
+    forbids_deceased: [liu_zhu, zhen_huan]
+    cooldown_turns: 3
+    transition_hint: >
+      小宫女悄声：「碎玉轩流朱姑娘托奴婢带句话给娘娘……」
+      须写 narrator 打断当前话题，给出捎话内容与好感互动空间。
+    involved_npcs: [liu_zhu]
+
+  - id: xiao_yunzi_tip
+    category: bond_enrich
+    title: 小允子通风
+    weight: 9
+    arc_order_min: 5
+    arc_order_max: 35
+    protagonist_ids: [hua_fei]
+    place_ids: [yikun_bedchamber, yikun_hall, suiyu_xuan]
+    forbids_deceased: [xiao_yunzi]
+    cooldown_turns: 3
+    transition_hint: >
+      小允子借送物入翊坤宫，低语：「奴才有句话，不知当讲不当讲。」
+      须写 narrator 收束对谈，让小允子开口；可推情报或好感。
+    involved_npcs: [xiao_yunzi]
+
+  - id: duan_fei_gift
+    category: bond_enrich
+    title: 敬妃赠物
+    weight: 8
+    arc_order_min: 12
+    arc_order_max: 38
+    protagonist_ids: [hua_fei]
+    place_ids: [yikun_bedchamber, yikun_hall]
+    forbids_deceased: [duan_fei]
+    cooldown_turns: 4
+    transition_hint: >
+      敬妃宫人呈上礼单：「端妃娘娘托奴婢送些菊花入膳，给娘娘解闷。」
+      须写 narrator 交代礼到，可写对谈或 relation_deltas。
+    involved_npcs: [duan_fei]
+
+  - id: maid_soup_delivery
+    category: bond_enrich
+    title: 宫女送汤
+    weight: 11
+    allowed_periods: [凌晨, 夜晚, 上午, 下午, 傍晚]
+    arc_order_min: 1
+    arc_order_max: 42
+    protagonist_ids: [hua_fei]
+    place_ids: [yikun_bedchamber, yikun_hall, yikun_courtyard]
+    cooldown_turns: 2
+    transition_hint: >
+      殿外宫女托盏而入：「娘娘，厨房新炖了百合莲子汤。」
+      须写 narrator 轻打断当前话头，可纯氛围或微小互动。
+    involved_npcs: []
+
+  - id: huan_bi_rivalry
+    category: bond_enrich
+    title: 浣碧试探
+    weight: 7
+    arc_order_min: 6
+    arc_order_max: 28
+    protagonist_ids: [hua_fei]
+    place_ids: [yikun_hall, suiyu_xuan, imperial_garden]
+    requires_flags: [episode_1_complete]
+    forbids_deceased: [huan_bi]
+    cooldown_turns: 4
+    transition_hint: >
+      浣碧借送物至翊坤宫，话里带刺：「娘娘今日气色真好。」
+      须写 narrator 收束对谈，让浣碧先开口；可写 relation_deltas。
+    involved_npcs: [huan_bi]
+
+  - id: chun_rockery_overhear
+    category: plot_push
+    title: 淳儿假山撞破
+    weight: 16
+    arc_order_min: 25
+    arc_order_max: 27
+    protagonist_ids: [hua_fei]
+    place_ids: [imperial_garden]
+    forbids_flags: [chun_changzai_disposed, chun_changzai_drowned, episode_27_complete]
+    forbids_deceased: [chun_changzai]
+    cooldown_turns: 6
+    one_shot: true
+    transition_hint: >
+      御花园生辰宴散席未久，假山后忽传淳儿一声「卖官？那是什么呀——」
+      须写 narrator 收束当前场面，刷新 scene 至 imperial_garden；可铺垫第27幕卖官秘事被撞破，勿提前写死。
+    involved_npcs: [chun_changzai, zhou_ninghai, cao_qinmo]
+    suggest_flags: []
+
+  - id: chun_lotus_pond_push
+    category: plot_push
+    title: 荷花池推落
+    weight: 18
+    arc_order_min: 26
+    arc_order_max: 28
+    protagonist_ids: [hua_fei]
+    place_ids: [imperial_garden]
+    forbids_flags: [chun_changzai_disposed, chun_changzai_drowned]
+    forbids_deceased: [chun_changzai]
+    cooldown_turns: 8
+    one_shot: true
+    transition_hint: >
+      荷花池边骤起推搡，淳儿短促惊叫「别推我——」随即入水闷响。
+      须写 narrator 完整交代推落过程（常见推手：周宁海）；玩家若来不及阻止，本回合或下回合须
+      story_control.mark_deceased: [chun_changzai] 与 set_flags: [chun_changzai_disposed, chun_changzai_drowned]；
+      若救下则写急救/控口供，勿让淳儿再出场卖官现场。
+    involved_npcs: [chun_changzai, zhou_ninghai]
+    suggest_flags: [chun_changzai_drowned, episode_27_complete]
+
+  - id: yunli_garden_flute
+    category: plot_push
+    title: 御花园笛声
+    weight: 14
+    arc_order_min: 12
+    arc_order_max: 16
+    protagonist_ids: [hua_fei]
+    place_ids: [imperial_garden]
+    forbids_flags: [guojunwang_yunli_disposed, guojunwang_yunli_poisoned, episode_13_complete]
+    forbids_deceased: [guojunwang_yunli]
+    cooldown_turns: 8
+    one_shot: true
+    transition_hint: >
+      御花园深处忽有笛声，清越如诉；宫人低声道「是果郡王在温习曲谱」。
+      须写 narrator 收束当前场面；若甄嬛在场可写目光相接一瞬，允礼守礼退避；勿与第6幕皇上微服冒充混谈。
+    involved_npcs: [guojunwang_yunli, zhen_huan]
+    suggest_flags: []
+
+  - id: yunli_poison_wine
+    category: plot_push
+    title: 王府赐死
+    weight: 16
+    arc_order_min: 39
+    arc_order_max: 42
+    protagonist_ids: [hua_fei]
+    place_ids: [guojunwangfu, yikun_hall, lenggong]
+    forbids_flags: [guojunwang_yunli_disposed, guojunwang_yunli_poisoned]
+    forbids_deceased: [guojunwang_yunli]
+    cooldown_turns: 10
+    one_shot: true
+    transition_hint: >
+      京中忽传：黄门至果郡王府，「皇上赐酒，请王爷自裁。」
+      须写 narrator 交代赐死传闻或远闻白幡；玩家若来不及改命，本回合或下回合须
+      story_control.mark_deceased: [guojunwang_yunli] 与 set_flags: [guojunwang_yunli_disposed, guojunwang_yunli_poisoned]；
+      华妃在冷宫亦可仅闻讯；若改命则写换酒/暂缓/嫁祸他人。
+    involved_npcs: [guojunwang_yunli, emperor]
+    suggest_flags: [guojunwang_yunli_poisoned]

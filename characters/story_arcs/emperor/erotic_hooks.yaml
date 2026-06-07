@@ -1,0 +1,57 @@
+# 皇帝线艳笔幕次锚点（仅 narrator_explicit 时注入 Prompt）
+hooks:
+  - arc_order: 1
+    scenario_ids: [xuanxiu_dian_yu]
+    prompt_line: 本幕可选艳笔：选秀殿阅后私召新人（须艳笔开启）。
+
+  - arc_order: 3
+    scenario_ids: [xia_changzai_humiliation, yangxin_warm_stove]
+    prompt_line: 本幕可选艳笔：训夏常在后改床、养心殿翻牌夜幸。
+
+  - arc_order: 5
+    scenario_ids: [shangyuan_lantern_tryst]
+    prompt_line: 本幕可选艳笔：上元灯会御园私会。
+
+  - arc_order: 8
+    scenario_ids: [tangquan_co_bath, double_summon_jingshi, suiyu_shuang_bi]
+    prompt_line: 本幕可选艳笔：汤泉共浴、敬事房双召、碎玉轩双婢（汤泉宫锚点）。
+
+  - arc_order: 12
+    scenario_ids: [yuanmingyuan_rain_ye, mid_autumn_yuanming]
+    prompt_line: 本幕可选艳笔：圆明园雨夜驯马、中秋家宴余兴。
+
+  - arc_order: 13
+    scenario_ids: [wenyi_birthday_after]
+    prompt_line: 本幕可选艳笔：温宜周岁宴后留宿。
+
+  - arc_order: 15
+    scenario_ids: [meizhuang_zhenhuan_3p, triple_flip_night]
+    prompt_line: 本幕可选艳笔：眉庄甄嬛同侍、翻牌连幸三宫。
+
+  - arc_order: 19
+    scenario_ids: [nian_victory_inner_tent]
+    prompt_line: 本幕可选艳笔：年羹尧凯旋赐宴内帐。
+
+  - arc_order: 21
+    scenario_ids: [chun_shi_qin_teaching]
+    prompt_line: 本幕可选艳笔：淳儿侍寝教学（one_shot，第27幕前）。
+
+  - arc_order: 25
+    scenario_ids: [aphrodisiac_wine_banquet]
+    prompt_line: 本幕可选艳笔：春药内宴失控（one_shot 极端，纯幻想收束）。
+
+  - arc_order: 29
+    scenario_ids: [qi_fei_desperate_soup, qi_guiren_kneel_bed]
+    prompt_line: 本幕可选艳笔：齐妃送汤、祺贵人跪求。
+
+  - arc_order: 31
+    scenario_ids: [lenggong_forbidden_visit]
+    prompt_line: 本幕可选艳笔：冷宫私访禁忌。
+
+  - arc_order: 34
+    scenario_ids: [ye_lanyi_tame_late]
+    prompt_line: 本幕可选艳笔：宁贵人驯服终局。
+
+  - arc_order: 40
+    scenario_ids: [hua_fei_farewell_night]
+    prompt_line: 本幕可选艳笔：华妃别宴二人世界（须华妃未死）。

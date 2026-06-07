@@ -1,0 +1,7 @@
+{
+  "prompt_version": "v1",
+  "schema_file": "schemas/world_turn.schema.json",
+  "system": "world_agent/v1.system.md",
+  "output_contract": "world_agent/v1.output_contract.md",
+  "user_template": "world_agent/v1.user.jinja2"
+}

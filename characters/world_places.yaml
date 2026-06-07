@@ -1,0 +1,280 @@
+# 宫廷地点、寝殿、NPC 可出场范围、玩家主动日程（框架数据，代码与 Prompt 共同读取）
+
+places:
+  yikun_bedchamber:
+    label: 翊坤宫寝殿
+    palace: 翊坤宫
+    kind: bedchamber
+    ambient_default: 帐暖香沉，烛影摇曳。
+  yikun_hall:
+    label: 翊坤宫正殿
+    palace: 翊坤宫
+    kind: hall
+    ambient_default: 殿宇开阔，熏香凛然。
+  yikun_courtyard:
+    label: 翊坤宫庭院
+    palace: 翊坤宫
+    kind: courtyard
+    ambient_default: 风过回廊，花木清芬。
+  imperial_garden:
+    label: 御花园
+    palace: 内苑
+    kind: garden
+    ambient_default: 柳暗花明，暗香浮动。
+  yangxin_dian:
+    label: 养心殿外殿
+    palace: 养心殿
+    kind: hall
+    ambient_default: 御前肃穆，侍卫屏息。
+  taihe_dian:
+    label: 太和殿
+    palace: 外朝
+    kind: hall
+    ambient_default: 金銮肃静，百官候驾。
+  jingren_gong:
+    label: 景仁宫
+    palace: 景仁宫
+    kind: hall
+    ambient_default: 凤座高悬，气度高华。
+  suiyu_xuan:
+    label: 碎玉轩
+    palace: 碎玉轩
+    kind: hall
+    ambient_default: 轩窗静雅，药香与茶香交织。
+  yanqing_dian:
+    label: 延庆殿
+    palace: 延庆殿
+    kind: hall
+    ambient_default: 药气沉沉，帘幕低垂。
+  xianfu_gong:
+    label: 咸福宫
+    palace: 咸福宫
+    kind: hall
+    ambient_default: 宫墙清冷，砖石无声。
+  changchun_gong:
+    label: 长春宫
+    palace: 长春宫
+    kind: hall
+    ambient_default: 陈设简朴，却藏着母仪之念。
+  chuxiu_gong:
+    label: 储秀宫
+    palace: 储秀宫
+    kind: hall
+    ambient_default: 锦绣堆叠，风声也利。
+  shoukang_gong:
+    label: 寿康宫
+    palace: 寿康宫
+    kind: hall
+    ambient_default: 太后懿旨所至，百宫敛声。
+  yanxi_gong:
+    label: 延禧宫
+    palace: 延禧宫
+    kind: hall
+    ambient_default: 殿宇幽深，风过帘动。
+  guojunwangfu:
+    label: 果郡王府
+    palace: 京郊王府
+    kind: estate
+    ambient_default: 府门深静，花木扶疏。
+  shenjunwangfu:
+    label: 慎郡王府
+    palace: 京郊王府
+    kind: estate
+    ambient_default: 鸿雁南飞，画斋清朗。
+  lenggong:
+    label: 冷宫
+    palace: 冷宫
+    kind: prison
+    ambient_default: 砖冷墙高，风过如泣。
+  tangquan_gong:
+    label: 汤泉宫
+    palace: 汤泉宫
+    kind: bath
+    ambient_default: 水汽氤氲，暖玉生烟，罗衣易湿。
+  yuanmingyuan_hall:
+    label: 圆明园行宫
+    palace: 圆明园
+    kind: hall
+    ambient_default: 湖光映殿，风荷送香，避暑胜地。
+
+# NPC 常驻/可出场地点（character_id → 框架约束，写入 Prompt）
+npc_presence:
+  zhou_ninghai:
+    usual_places: [yikun_bedchamber, yikun_hall, yikun_courtyard]
+    role: 翊坤宫太监
+  song_zhi:
+    usual_places: [yikun_bedchamber, yikun_hall, yikun_courtyard]
+    role: 华妃贴身大宫女（翊坤宫；禁寿康宫当差）
+  jian_qiu:
+    usual_places: [jingren_gong]
+    role: 皇后贴身宫女（仅景仁宫；禁止到翊坤宫伺候华妃）
+  empress:
+    usual_places: [jingren_gong]
+  zhen_huan:
+    usual_places: [imperial_garden]
+  emperor:
+    usual_places: [yangxin_dian]
+  hua_fei:
+    usual_places: [yikun_bedchamber, yikun_hall, yikun_courtyard, yangxin_dian, imperial_garden]
+    role: 华妃（翊坤宫主位；皇帝线可召见或移驾）
+  shen_meizhuang:
+    usual_places: [imperial_garden]
+  an_lingrong:
+    usual_places: [imperial_garden, yanxi_gong]
+  xia_dongchun:
+    usual_places: [yanxi_gong, yikun_hall, yikun_courtyard, jingren_gong, imperial_garden, suiyu_xuan]
+    role: 夏常在（武将世家；骄横鲁莽；第3幕一丈红相关；禁翊坤宫寝殿）
+  chun_changzai:
+    usual_places: [suiyu_xuan, imperial_garden, yikun_hall, yikun_courtyard]
+    role: 淳常在（方淳意；全宫最幼；黏甄嬛；第21幕得宠、**第27幕假山撞破卖官→被推入荷花池溺亡**；禁翊坤宫寝殿与冷宫）
+  guojunwang_yunli:
+    usual_places: [guojunwangfu, imperial_garden]
+    role: 果郡王允礼（宗室；第13幕吹笛正式出场；与甄嬛私情线；第41幕前后可赐毒酒；可赴御花园/请安；禁翊坤宫寝殿）
+  wen_shichu:
+    usual_places: [yikun_courtyard]
+  su_peisheng:
+    usual_places: [yangxin_dian, taihe_dian]
+  duan_fei:
+    usual_places: [yanqing_dian, shoukang_gong]
+    role: 端妃（延庆殿；禁入翊坤宫伺候华妃）
+  cao_qinmo:
+    usual_places: [yikun_bedchamber, yikun_hall, imperial_garden]
+    role: 曹琴默（前期依附华妃；可献计）
+  jing_fei:
+    usual_places: [xianfu_gong, imperial_garden]
+    role: 敬妃（抚养胧月）
+  jin_xi:
+    usual_places: [suiyu_xuan, imperial_garden]
+    role: 甄嬛贴身大宫女槿汐
+  liu_zhu:
+    usual_places: [suiyu_xuan, imperial_garden]
+    role: 甄嬛陪嫁丫鬟流朱
+  huan_bi:
+    usual_places: [suiyu_xuan, imperial_garden]
+    role: 甄嬛身边浣碧（后期可居果郡王府）
+  zhen_yu_rao:
+    usual_places: [suiyu_xuan, imperial_garden]
+    role: 甄玉娆（探亲入宫，非常驻；禁翊坤宫当差）
+  tai_hou:
+    usual_places: [shoukang_gong, yangxin_dian]
+    role: 太后（寿康宫）
+  qi_fei:
+    usual_places: [changchun_gong, jingren_gong]
+    role: 齐妃（皇后阵营）
+  qi_guiren:
+    usual_places: [chuxiu_gong, jingren_gong]
+    role: 祺贵人（皇后打手）
+  bao_juan:
+    usual_places: [yanxi_gong, jingren_gong]
+    role: 安陵容贴身宫女
+  xiao_yunzi:
+    usual_places: [suiyu_xuan, imperial_garden]
+    role: 碎玉轩小太监
+  neiwufu_zongguan:
+    usual_places: [yangxin_dian, yikun_hall, jingren_gong]
+    role: 内务府总管
+  jingshifang_taijian:
+    usual_places: [yangxin_dian]
+    role: 敬事房记档太监
+  zhen_yuandao:
+    usual_places: [yangxin_dian, taihe_dian]
+    role: 外朝文臣（召见时）
+  guaerjia_emin:
+    usual_places: [yangxin_dian, taihe_dian]
+    role: 外朝重臣（召见时）
+  zhang_tingyu:
+    usual_places: [yangxin_dian, taihe_dian]
+    role: 大学士、帝王心腹
+  ye_lanyi:
+    usual_places: [imperial_garden, yangxin_dian]
+    role: 宁贵人（圆明园驯马，后期入宫）
+
+# 无人在场对谈时，玩家可点的「主动推进」（代码校验后交给 AI 结算）
+schedule_actions:
+  - id: sleep
+    label: 就寝安歇
+    periods: [傍晚, 夜晚]
+    place_kinds: [bedchamber, hall]
+    intent: 华妃在{place_label}熄灯就寝，不再召人伺候，殿内静下来。
+    hint_next_period: 凌晨
+  - id: nap
+    label: 小憩片刻
+    periods: [上午, 下午]
+    place_kinds: [bedchamber]
+    intent: 华妃在{place_label}略作小憩，闭目养神。
+    hint_next_period: 下午
+  - id: visit_yangxin
+    label: 往养心殿
+    periods: [凌晨, 上午, 下午, 傍晚]
+    place_kinds: [bedchamber, hall, courtyard]
+    intent: 华妃备轿移驾养心殿外殿，求见皇上或候驾。
+    hint_next_period: 下午
+    target_place_id: yangxin_dian
+  - id: stroll_garden
+    label: 往御花园散心
+    periods: [上午, 下午, 傍晚]
+    place_kinds: [bedchamber, hall, courtyard]
+    intent: 华妃离开翊坤宫，往御花园散心，看看花木天色。
+    hint_next_period: 下午
+    target_place_id: imperial_garden
+  - id: sit_hall
+    label: 在正殿理事
+    periods: [上午, 下午]
+    place_kinds: [bedchamber, hall, courtyard]
+    intent: 华妃在翊坤宫正殿落座，理一理宫务，听人回禀。
+    hint_next_period: 下午
+    target_place_id: yikun_hall
+  - id: wait_dawn
+    label: 挨到明日
+    periods: [凌晨]
+    place_kinds: [bedchamber]
+    intent: 华妃在帐中熬过残夜，等天光。
+    hint_next_period: 上午
+  - id: return_yikun
+    label: 回翊坤宫
+    periods: [凌晨, 上午, 下午, 傍晚, 夜晚]
+    place_kinds: [garden]
+    intent: 华妃离开{place_label}，缓步回翊坤宫寝殿歇脚。
+    target_place_id: yikun_bedchamber
+  - id: garden_linger
+    label: 园中再逛
+    periods: [上午, 下午, 傍晚]
+    place_kinds: [garden]
+    intent: 华妃在御花园缓缓踱步，留意是否还有可搭话之人。
+    hint_next_period: 下午
+  - id: await_audience
+    label: 请苏培盛回禀
+    place_ids: [yangxin_dian]
+    periods: [凌晨, 上午, 下午, 傍晚, 夜晚]
+    place_kinds: [hall]
+    intent: 华妃在养心殿外殿候驾已久，请苏培盛入内向皇上通传后出殿回话；若皇上肯见，本回合须让皇帝登场（available_npcs 含 emperor，active_npc=emperor）；若不见，苏培盛须说明缘由，勿再让玩家空等。
+  - id: summon_attendant
+    label: 传唤宫人
+    periods: [上午, 下午, 傍晚, 夜晚]
+    place_kinds: [garden, courtyard, hall, bedchamber]
+    intent: 华妃要人上前伺候或传话，请中控安排当前地点合理登场的宫人（须符合当前剧情弧；选秀前勿安排甄嬛、碎玉轩相关，禁止错宫错主）。
+  - id: idle_continue
+    label: 推进时辰
+    periods: [凌晨, 上午, 下午, 傍晚, 夜晚]
+    place_kinds: [garden, bedchamber, hall, courtyard]
+    intent: 华妃在{place_label}略作安排，请中控推进时辰或让人登场对谈。
+  - id: visit_suiyu
+    label: 往碎玉轩
+    min_arc_order: 3
+    periods: [上午, 下午, 傍晚]
+    place_kinds: [bedchamber, hall, courtyard, garden]
+    intent: 华妃移步碎玉轩一带，或寻人叙话。
+    target_place_id: suiyu_xuan
+  - id: visit_yanqing
+    label: 往延庆殿
+    periods: [上午, 下午]
+    place_kinds: [garden, hall, bedchamber, courtyard]
+    intent: 华妃往延庆殿探病问候端妃。
+    target_place_id: yanqing_dian
+  - id: attend_xuanxiu
+    label: 往选秀殿观礼
+    min_arc_order: 1
+    periods: [上午, 下午, 傍晚]
+    place_kinds: [bedchamber, hall, courtyard, garden]
+    intent: 华妃移驾选秀殿，观礼三年一度的大选，看秀女殿试与名单落定。
+    hint_next_period: 下午

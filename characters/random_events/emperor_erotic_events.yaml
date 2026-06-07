@@ -1,0 +1,198 @@
+# 皇帝线艳笔随机事件（仅 narrator_explicit=true）
+events:
+  - id: er_yangxin_warm_stove
+    category: bond_enrich
+    title: 暖阁翻牌夜
+    weight: 8
+    arc_order_min: 3
+    arc_order_max: 7
+    protagonist_ids: [emperor]
+    place_ids: [yangxin_dian]
+    requires_narrator_explicit: true
+    scenario_id: yangxin_warm_stove
+    cooldown_turns: 5
+    transition_hint: >
+      苏培盛躬身：「皇上，敬事房绿头牌已呈。」须 narrator 收束当前事务，写暖阁翻牌召幸入口；
+      **绿头牌妃嫔须与引擎 fanpai_roster 一致**（见 jingshi_fanpai 专章），禁止未入宫/未出场者；
+      若玩家择侍寝写 intercourse_start 与对应 scenario_id。
+    involved_npcs: [su_peisheng]
+
+  - id: er_shangyuan_lantern
+    category: bond_enrich
+    title: 上元灯会私会
+    weight: 7
+    arc_order_min: 5
+    arc_order_max: 7
+    protagonist_ids: [emperor]
+    place_ids: [imperial_garden]
+    requires_narrator_explicit: true
+    scenario_id: shangyuan_lantern_tryst
+    cooldown_turns: 6
+    one_shot: true
+    transition_hint: >
+      上元夜御花园张灯，朕借观灯屏退侍卫；须写灯影下与妃私会，可转暖阁 bed 戏。
+    involved_npcs: [zhen_huan, shen_meizhuang]
+
+  - id: er_suiyu_shuang_bi
+    category: bond_enrich
+    title: 碎玉轩双婢
+    weight: 8
+    arc_order_min: 8
+    arc_order_max: 14
+    protagonist_ids: [emperor]
+    place_ids: [suiyu_xuan]
+    requires_narrator_explicit: true
+    scenario_id: suiyu_shuang_bi
+    forbids_deceased: [jin_xi, liu_zhu]
+    cooldown_turns: 5
+    transition_hint: >
+      朕夜访碎玉轩，槿汐、流朱上前伺候；须写双人跪侍，若入床
+      intercourse_start=jin_xi，intercourse_extra_partners=[liu_zhu]。
+    involved_npcs: [jin_xi, liu_zhu]
+
+  - id: er_mirror_third
+    category: bond_enrich
+    title: 对镜再召一人
+    weight: 7
+    arc_order_min: 10
+    arc_order_max: 25
+    protagonist_ids: [emperor]
+    place_ids: [yangxin_dian]
+    requires_narrator_explicit: true
+    scenario_id: mirror_third_join
+    cooldown_turns: 6
+    transition_hint: >
+      朕与妃镜前云雨，忽命苏培盛再传一宫女入殿；须写第三人加入，extra_partners 追加。
+    involved_npcs: [su_peisheng]
+
+  - id: er_yikun_hua_song
+    category: bond_enrich
+    title: 翊坤宫双侍
+    weight: 9
+    arc_order_min: 11
+    arc_order_max: 20
+    protagonist_ids: [emperor]
+    place_ids: [yikun_bedchamber]
+    requires_narrator_explicit: true
+    scenario_id: yikun_hua_song_zhi
+    forbids_deceased: [hua_fei, song_zhi]
+    cooldown_turns: 5
+    transition_hint: >
+      朕夜幸翊坤宫，华妃命宋芝在侧；须写朕命宋芝同侍，
+      intercourse_start=hua_fei，extra_partners=[song_zhi]。
+    involved_npcs: [hua_fei, song_zhi]
+
+  - id: er_mid_autumn_yuanming
+    category: bond_enrich
+    title: 中秋家宴余兴
+    weight: 8
+    arc_order_min: 12
+    arc_order_max: 13
+    protagonist_ids: [emperor]
+    place_ids: [yuanmingyuan_hall]
+    requires_narrator_explicit: true
+    scenario_id: mid_autumn_yuanming
+    cooldown_turns: 6
+    one_shot: true
+    transition_hint: >
+      中秋圆明园家宴散后，内帐酒气未散；须写召妃入帐双侍或三侍入口。
+    involved_npcs: [hua_fei, cao_qinmo]
+
+  - id: er_an_lingrong_incense
+    category: bond_enrich
+    title: 暖情香帐
+    weight: 8
+    arc_order_min: 16
+    arc_order_max: 18
+    protagonist_ids: [emperor]
+    place_ids: [yanxi_gong, yangxin_dian]
+    requires_narrator_explicit: true
+    scenario_id: an_lingrong_incense
+    forbids_deceased: [an_lingrong]
+    cooldown_turns: 5
+    transition_hint: >
+      安陵容呈暖情香，香雾渐浓；须写同帐侍寝，intercourse_start=an_lingrong。
+    involved_npcs: [an_lingrong, bao_juan]
+
+  - id: er_triple_flip
+    category: bond_enrich
+    title: 连翻三牌
+    weight: 7
+    arc_order_min: 15
+    arc_order_max: 28
+    protagonist_ids: [emperor]
+    place_ids: [yangxin_dian]
+    requires_narrator_explicit: true
+    scenario_id: triple_flip_night
+    cooldown_turns: 7
+    transition_hint: >
+      敬事房呈三牌，朕准连幸三宫；须写同夜轮换或分段侍寝，可逐段 intercourse_start。
+    involved_npcs: [jingshifang_taijian]
+
+  - id: er_qi_fei_soup
+    category: bond_enrich
+    title: 齐妃送汤
+    weight: 7
+    arc_order_min: 28
+    arc_order_max: 30
+    protagonist_ids: [emperor]
+    place_ids: [yangxin_dian]
+    requires_narrator_explicit: true
+    scenario_id: qi_fei_desperate_soup
+    forbids_deceased: [qi_fei]
+    cooldown_turns: 5
+    transition_hint: >
+      齐妃亲送汤至养心殿，眼含求幸之意；须写其卑微与渴望，可转 intercourse_start=qi_fei。
+    involved_npcs: [qi_fei]
+
+  - id: er_aphrodisiac_banquet
+    category: bond_enrich
+    title: 暖情酒失控
+    weight: 6
+    arc_order_min: 25
+    arc_order_max: 32
+    protagonist_ids: [emperor]
+    place_ids: [yangxin_dian, yuanmingyuan_hall]
+    requires_narrator_explicit: true
+    scenario_id: aphrodisiac_wine_banquet
+    cooldown_turns: 12
+    one_shot: true
+    transition_hint: >
+      内务府呈暖情酒入宴，妃嫔饮后情难自抑；须按 narrative_orgy 专章：
+      partner_ids 仅妃嫔/宫女，群臣旁白群像；intercourse_scenario_id=aphrodisiac_wine_banquet；
+      收束 one_shot，翌日未外传。
+    involved_npcs: [hua_fei, zhen_huan, an_lingrong]
+
+  - id: er_wanshou_orgy
+    category: bond_enrich
+    title: 万寿宴终
+    weight: 5
+    arc_order_min: 28
+    arc_order_max: 36
+    protagonist_ids: [emperor]
+    place_ids: [yangxin_dian, yuanmingyuan_hall]
+    requires_narrator_explicit: true
+    scenario_id: wanshou_ministers_orgy
+    cooldown_turns: 15
+    one_shot: true
+    transition_hint: >
+      万寿节大宴终了，酒酣耳热；须按 narrative_orgy 专章写内殿乱性，
+      张廷玉等仅旁白点名不入 partner_ids；intercourse_scenario_id=wanshou_ministers_orgy；
+      one_shot 纯幻想收束。
+    involved_npcs: [empress, hua_fei, zhen_huan]
+
+  - id: er_double_summon
+    category: bond_enrich
+    title: 敬事房双召
+    weight: 8
+    arc_order_min: 6
+    arc_order_max: 10
+    protagonist_ids: [emperor]
+    place_ids: [yangxin_dian]
+    requires_narrator_explicit: true
+    scenario_id: double_summon_jingshi
+    cooldown_turns: 5
+    transition_hint: >
+      敬事房呈：今夜连幸两宫。须写双妃入暖阁，intercourse_start 先入者，
+      extra_partners 含第二妃。
+    involved_npcs: [jingshifang_taijian, zhen_huan, shen_meizhuang]

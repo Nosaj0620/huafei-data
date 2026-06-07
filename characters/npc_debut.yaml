@@ -1,0 +1,35 @@
+# 亲密度 UI：当前弧 order >= debut_arc_order 时展示（本局已出场则始终展示）
+# order 与 characters/story_arcs/index.yaml 一致
+
+debut_arc_order:
+  empress: 1
+  emperor: 1
+  zhou_ninghai: 1
+  song_zhi: 1
+  cao_qinmo: 1
+  jing_fei: 1
+  su_peisheng: 1
+  jian_qiu: 1
+  tai_hou: 1
+  zhen_huan: 2
+  shen_meizhuang: 3
+  an_lingrong: 3
+  xia_dongchun: 3
+  chun_changzai: 21
+  guojunwang_yunli: 13
+  jin_xi: 3
+  liu_zhu: 3
+  huan_bi: 3
+  zhen_yu_rao: 22
+  wen_shichu: 4
+  duan_fei: 17
+  qi_fei: 28
+  qi_guiren: 35
+  bao_juan: 8
+  xiao_yunzi: 3
+  neiwufu_zongguan: 1
+  jingshifang_taijian: 1
+  zhen_yuandao: 2
+  guaerjia_emin: 5
+  zhang_tingyu: 1
+  ye_lanyi: 38

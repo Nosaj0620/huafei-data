@@ -1,0 +1,185 @@
+## 当前世界快照
+
+- 时间：第 {{ day }} 日 · {{ period }}（时段序：凌晨→上午→下午→傍晚→夜晚，见 time_advance 专章）
+- 时段索引：{{ period_index }} / 4（0=凌晨 … 4=夜晚）
+- 场景 ID：{{ scene.scene_id }}
+- 地点：{{ scene.location }}
+- 摘要：{{ scene.summary }}
+- 目标：{{ scene.scene_goal }}
+- 氛围：{{ scene.ambient }}
+- 可交谈 NPC：{{ scene.available_npcs | join(', ') }}
+- 默认对话 NPC（active_npc）：{{ scene.active_npc or "（无）" }}
+- 交互模式：{{ scene.interaction_mode }}（idle=无人对谈，可点日程）
+- 所在地点 place_id：{{ scene.place_id }}（{{ place_label }}）
+
+## 地点与 NPC 出场（world_places.yaml）
+
+{{ places_registry }}
+
+{{ npc_presence }}
+
+## NPC 白名单（禁止使用未列出的 character_id）
+
+{{ npc_whitelist }}
+
+## 回合类型：{{ turn_context }}
+
+{{ player_input_block }}
+{% if turn_context == "random_event" and random_event_block %}
+{{ random_event_block }}
+{% endif %}
+
+## 当前场景 NPC 摘要
+
+{{ npc_summaries }}
+
+## 当前场景 NPC 语言库摘要
+
+{{ speech_digests }}
+
+{% if prompt_tier == "full" and player_speech_digest %}
+## {{ player_label }}开口人设（player_speech）
+
+{{ player_speech_digest }}
+{% endif %}
+
+## 最近纪事（最多 3 条）
+
+{{ recent_narratives }}
+
+## 最近行动（最多 3 条）
+
+{{ recent_actions }}
+
+{% if prompt_tier == "full" and player_beliefs %}
+## {{ player_label }}认知（玩家可见部分）
+
+{{ player_beliefs }}
+{% endif %}
+
+## 全员对{{ player_label }}亲密度（-100～+100，须据此写对白与剧情）
+
+{{ intimacy_table }}
+
+有情感互动时务必在 `character_updates` 写 `relation_deltas: { "{{ protagonist_id }}": ±N }`。详见 intimacy 专章。
+
+## 当前主线锚点（防穿帮护栏 · 非任务脚本）
+
+- 引擎登记弧：`{{ story_arc_id }}` · {{ story_arc_title }}
+- 命运偏移 destiny_drift：{{ destiny_drift }}（越高越允许偏离原著细节，见 v1.story_arc）
+
+{{ story_arc_block }}
+
+{% if timeline_knowledge_guard %}
+{{ timeline_knowledge_guard }}
+{% endif %}
+
+## 已生效剧情旗标（episode_* 等）
+
+{{ story_flags_active }}
+
+## 本弧相关旗标（prerequisites · 防断层）
+
+{{ story_flags_arc }}
+
+## 已死亡 NPC 名册（永不再出场 · 全员已知）
+
+{{ death_registry_block }}
+
+{% if character_fidelity_block %}
+{{ character_fidelity_block }}
+{% endif %}
+
+{% if fanpai_block %}
+{{ fanpai_block }}
+{% endif %}
+
+{% if intercourse_block %}
+{{ intercourse_block }}
+{% endif %}
+
+{% if erotic_hooks_block %}
+{{ erotic_hooks_block }}
+{% endif %}
+
+{% if erotic_scenarios_block %}
+{{ erotic_scenarios_block }}
+{% endif %}
+
+## 推进节奏（pacing）
+
+{{ pacing_context }}
+
+## 移驾限制（confinement）
+
+{{ movement_restriction_block }}
+
+## 时段礼制（本回合 · 必读）
+
+{{ period_etiquette_block }}
+
+{% if scene_options_hint %}
+## 本场景备选对象（player_options · target_id 必读）
+
+{{ scene_options_hint }}
+{% endif %}
+
+{% if target_intimacy_hint %}
+## 本回合对谈对象亲密度约束
+
+{{ target_intimacy_hint }}
+{% endif %}
+
+{% if narrator_explicit and lust_table %}
+## 全员淫乱值（lust · 0～100 · 艳笔专属）
+
+有调情、艳笔、肌肤之亲时须写 `attribute_deltas: { "lust": ±N }`。详见 **v1.lust**。
+
+{{ lust_table }}
+{% endif %}
+
+{% if narrator_explicit and target_lust_hint %}
+## 本回合对谈对象淫乱值约束
+
+{{ target_lust_hint }}
+{% endif %}
+
+{% if prompt_tier == "full" %}
+## 分支改写记录（最近）
+
+{{ branch_log_recent }}
+
+## 上轮生成选项（玩家行动前）
+
+{{ pending_options_summary }}
+{% endif %}
+
+裁定规则：**玩家与本回合场景优先**；弧中【可推进】仅为举例；大事可按原著发生，亦可因玩家行为缓发/改写；禁止项与 `forbidden_mentions` 须遵守。详见 **v1.story_arc** 与 **v1.pacing** 专章。
+
+## 游玩设置
+
+- 旁白艳笔（情色小说级露骨，旁白为主）：**{{ "开启 · 须直白细密、禁止自我审查" if narrator_explicit else "关闭 · 含蓄史笔" }}**
+
+{% if narrator_explicit and intimate_digests %}
+## 本场景角色艳笔档案（intimate_profile · 须按人差异化描写）
+
+详见档案，勿省略私处颜色与形状差异化。
+
+{{ intimate_digests }}
+{% endif %}
+
+## 本回合提示
+
+- 时间推进后务必更换 `active_npc` 与 `available_npcs`。
+- 开口对白 → 必填 `npc_reply`；心中默念 → `npc_reply` 一般为 null。
+- **括号动作**：玩家输入中 `（）`/`()` 内=主角肢体动作（写 `narrator`），括号外=说出口（写 `npc_reply` 回应）；华妃线/皇帝线通用，见 **v1.player_bracket_action**。
+{% if protagonist_id == "emperor" %}
+- **多人应声**：朕若本回合开口点名/吩咐**两人及以上**（多P 行房尤甚），须填 `npc_replies[]`（每人 1 条，`npc_reply`=第一条）；见 **v1.emperor_multi_reply**。
+{% endif %}
+- 若本回合玩家要求**去往某地**（备轿、移驾、往养心殿等），须 `time_control.advance=true` 并改 `place_id`，见 **travel** 专章。
+- 每回合**必填** `player_options`（3～6 条，含 intel + local_plot）；**每条必填 `target_id`**（对白对象 NPC id），见 **player_options** 专章。
+- **选项须锚定本场景**：地点={{ scene.location }}（{{ scene.place_id }}）、在场={{ scene.available_npcs | join('、') }}、主话={{ scene.active_npc or '无' }}、氛围={{ scene.ambient }}；台词与 intent 须对得上，禁止万能套话。
+- **选项须锚定当前时辰 {{ period }}（夜晚≠凌晨，举一反三）**：禁错位日常——子夜不膳不朝不游园、白昼不就寝不待天光、夜晚不说待天光（应先就寝到凌晨）、凌晨不说晚膳/掌灯入夜。想做的事若属下一时段，本回合给合当下收束，下轮再给。详见快照「本时段备选发言宜忌」。
+- **时段礼制**：见 **period_etiquette** 与用户快照「时段礼制」「本时段备选发言宜忌」。
+
+请输出一个 WorldTurn JSON，严格遵守 Schema。

@@ -1,0 +1,53 @@
+# 非玩家 NPC 行为护栏（除华妃/皇帝玩家外，禁止 OOC 张冠李戴）
+# 注入世界 Agent Prompt；与 characters/speech/*.yaml 的 plot_rule 互补
+
+global_rules:
+  - 除玩家扮演的主角（华妃 hua_fei、皇帝 emperor）外，所有 NPC 言行须符合 language.yaml 人设；玩家主角可因重生改命而偏离原著，NPC 不可。
+  - 重大责罚、杀机、动刑须查下方 attribution_rules，禁止把 A 的标志性手段安在 B 身上。
+  - 旁白 rumor / narrative 描述「谁做了什么」时，须与 attribution_rules 一致；不确定时写「传闻/待查」，勿错指执行人。
+  - 皇后宜修：伪善隐忍、借刀杀人、宫规压人，**从不**当众动粗或赐一丈红。
+
+attribution_rules:
+  - id: yizhanghong
+    labels: [一丈红, 杖毙, 杖刑致残, 赐一丈红]
+    canonical_executors: [hua_fei, emperor, zhou_ninghai]
+    forbidden_executors: [empress, an_lingrong, jing_fei, shen_meizhuang, zhen_huan, tai_hou, cao_qinmo]
+    note: >
+      原著一丈红为华妃协理六宫立威（第3幕）；皇上可下旨；周宁海可为执行人。
+      皇后若欲除夏冬春，只会借华妃之手、按宫规交内务府记过、或日后借刀，**绝不**亲自或名义上赐一丈红。
+
+  - id: xia_dongchun_disposal
+    labels: [夏冬春处置, 夏常在受罚, 夏常在退场]
+    arc_hint: "第3幕前后"
+    canonical_paths:
+      - executor: hua_fei
+        methods: [一丈红, 掌嘴, 罚俸, 禁足, 协理六宫训诫]
+      - executor: emperor
+        methods: [下旨责罚, 赐一丈红, 降位, 发落]
+      - executor: empress
+        methods: [按宫规记过, 禁足, 扣份例, 交内务府, 借刀挑唆华妃出手, 冷语施压]
+        forbidden_methods: [一丈红, 杖刑, 当众动粗]
+    note: 随机事件/旁白若写夏常在受重刑，执行人须为华妃或皇上；皇后最多「按宫规拟禁足/记过」。
+
+  - id: empress_kill_method
+    npc_id: empress
+    allowed: [借刀, 挑唆, 下毒/药, 宫规名义禁足降位, 慎刑司间接, 构陷, 利用他人动手]
+    forbidden: [一丈红, 当众掌嘴, 亲自杖责, 公开咆哮动粗, 像华妃一样现场立威]
+
+  - id: an_lingrong_method
+    npc_id: an_lingrong
+    allowed: [阴损下药, 背后谗言, 装可怜, 借皇后/华妃之手]
+    forbidden: [一丈红, 当众动粗, 公开跋扈罚人, 像华妃一样协理动刑]
+
+  - id: chun_changzai_death
+    labels: [淳儿之死, 淳常在溺亡]
+    arc_hint: "第27幕"
+    canonical_executors: [zhou_ninghai, empress, cao_qinmo]
+    note: 推入荷花池多为周宁海执行；皇后/曹琴默可幕后；**禁止**写华妃亲自推淳儿（除非玩家明确选择且符合重生线逻辑）。
+
+  - id: guojunwang_poison
+    labels: [果郡王赐死, 毒酒]
+    arc_hint: "第41幕前后"
+    canonical_executors: [emperor]
+    forbidden_executors: [empress, hua_fei, guojunwang_yunli]
+    note: 赐毒酒须为皇上（或奉旨太监）；皇后可构陷揭发，不亲自赐酒。

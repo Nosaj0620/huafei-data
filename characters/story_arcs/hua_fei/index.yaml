@@ -1,0 +1,127 @@
+arcs:
+  - order: 1
+    arc_id: "arc_01_episode_1"
+    title: "第1集：雍正登基，选秀启幕"
+  - order: 2
+    arc_id: "arc_02_episode_2"
+    title: "第2集：甄嬛入选，福子惨死"
+  - order: 3
+    arc_id: "arc_03_episode_3"
+    title: "第3集：新人入宫，一丈红立威"
+  - order: 4
+    arc_id: "arc_04_episode_4"
+    title: "第4集：甄嬛装病，眉庄得宠"
+  - order: 5
+    arc_id: "arc_05_episode_5"
+    title: "第5集：倚梅园祈福，余氏冒名"
+  - order: 6
+    arc_id: "arc_06_episode_6"
+    title: "第6集：余氏得势，甄嬛遇君"
+  - order: 7
+    arc_id: "arc_07_episode_7"
+    title: "第7集：余氏被贬，甄嬛晋位"
+  - order: 8
+    arc_id: "arc_08_episode_8"
+    title: "第8集：汤泉宫侍寝，椒房之宠"
+  - order: 9
+    arc_id: "arc_09_episode_9"
+    title: "第9集：眉庄落水，甄嬛定情"
+  - order: 10
+    arc_id: "arc_10_episode_10"
+    title: "第10集：余氏下毒，冷宫赐死"
+  - order: 11
+    arc_id: "arc_11_episode_11"
+    title: "第11集：丽嫔疯癫，失协理权"
+  - order: 12
+    arc_id: "arc_12_episode_12"
+    title: "第12集：圆明园避暑，布局眉庄"
+  - order: 13
+    arc_id: "arc_13_episode_13"
+    title: "第13集：温宜周岁，惊鸿舞惊艳"
+  - order: 14
+    arc_id: "arc_14_episode_14"
+    title: "第14集：安父下狱，甄嬛相助"
+  - order: 15
+    arc_id: "arc_15_episode_15"
+    title: "第15集：眉庄假孕，禁足闲月阁"
+  - order: 16
+    arc_id: "arc_16_episode_16"
+    title: "第16集：利用温宜，安陵容得宠"
+  - order: 17
+    arc_id: "arc_17_episode_17"
+    title: "第17集：木薯粉事件，端妃作证"
+  - order: 18
+    arc_id: "arc_18_episode_18"
+    title: "第18集：搜查闲月阁，浣碧败露"
+  - order: 19
+    arc_id: "arc_19_episode_19"
+    title: "第19集：年羹尧凯旋，气焰复盛"
+  - order: 20
+    arc_id: "arc_20_episode_20"
+    title: "第20集：墨狐皮挑拨，帝嬛生隙"
+  - order: 21
+    arc_id: "arc_21_episode_21"
+    title: "第21集：淳儿侍寝，华妃忌惮"
+  - order: 22
+    arc_id: "arc_22_episode_22"
+    title: "第22集：年羹尧失仪，帝心不满"
+  - order: 23
+    arc_id: "arc_23_episode_23"
+    title: "第23集：时疫爆发，陷害眉庄"
+  - order: 24
+    arc_id: "arc_24_episode_24"
+    title: "第24集：献时疫药方，复协理权"
+  - order: 25
+    arc_id: "arc_25_episode_25"
+    title: "第25集：富察小产，甄嬛有孕"
+  - order: 26
+    arc_id: "arc_26_episode_26"
+    title: "第26集：甄嬛晋嫔，舒痕胶下毒"
+  - order: 27
+    arc_id: "arc_27_episode_27"
+    title: "第27集：淳儿惨死，甄嬛立誓报仇"
+  - order: 28
+    arc_id: "arc_28_episode_28"
+    title: "第28集：年羹尧接太医，皇后头风"
+  - order: 29
+    arc_id: "arc_29_episode_29"
+    title: "第29集：齐妃下毒，皇后夺子"
+  - order: 30
+    arc_id: "arc_30_episode_30"
+    title: "第30集：罚跪诵诫，甄嬛小产"
+  - order: 31
+    arc_id: "arc_31_episode_31"
+    title: "第31集：华妃降位，禁足翊坤宫"
+  - order: 32
+    arc_id: "arc_32_episode_32"
+    title: "第32集：甄嬛失宠，陵容得势"
+  - order: 33
+    arc_id: "arc_33_episode_33"
+    title: "第33集：策划复宠，蝴蝶计酝酿"
+  - order: 34
+    arc_id: "arc_34_episode_34"
+    title: "第34集：倚梅园蝴蝶，甄嬛复宠"
+  - order: 35
+    arc_id: "arc_35_episode_35"
+    title: "第35集：拉拢曹琴默，离间华妃党"
+  - order: 36
+    arc_id: "arc_36_episode_36"
+    title: "第36集：贺表出错，年氏清算开始"
+  - order: 37
+    arc_id: "arc_37_episode_37"
+    title: "第37集：皇贵妃试探，皇上震怒"
+  - order: 38
+    arc_id: "arc_38_episode_38"
+    title: "第38集：年羹尧革职，华妃失势"
+  - order: 39
+    arc_id: "arc_39_episode_39"
+    title: "第39集：曹贵人告发，降为年答应"
+  - order: 40
+    arc_id: "arc_40_episode_40"
+    title: "第40集：年羹尧赐死，华妃绝望"
+  - order: 41
+    arc_id: "arc_41_episode_41"
+    title: "第41集：火烧碎玉轩，打入冷宫"
+  - order: 42
+    arc_id: "arc_42_episode_42"
+    title: "第42集：欢宜香真相，最终结局"
